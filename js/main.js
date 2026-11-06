@@ -1289,6 +1289,8 @@ require([
 				});
 				}
 			});
+		} else {
+			console.log("No building param found in URL")
 		}        
 		//view.popup.dockEnabled = true
 		//view.popup.dockOptions.position = "bottom-left"
