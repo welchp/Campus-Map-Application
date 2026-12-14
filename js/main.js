@@ -74,6 +74,7 @@ var bikeshare_lyr;
 var ev_charging_lyr;
 var social_spaces_lyr;
 var classrooms_lyr;
+var computer_labs_lyr;
 
 var foods = [];
 var transportations = [];
@@ -94,6 +95,7 @@ var lightBlueMarker;
 var ptemplate;
 var constructionpopuptemplate;
 var classrooms_popup_template;
+var computer_labs_popup_template;
 var bldgcards;
 
 function clickBuildingFromLookupTool() {
@@ -381,6 +383,11 @@ require([
 	};
 
 	classrooms_popup_template = {
+		title: "{Source_Space_Name}",
+		content: "<div><p><span style='font-size:18px;'><span><strong>{AIS_Formatted_Name}</strong></span><strong>&nbsp;</strong></span><br><span style='font-size:12px;'><span>{BUILDING_NAME}</span>&nbsp;</span></p><p>    <a href='{Classroom_URL}'>View in the Office of the Registrar''s Classroom Directory</a></p><p><span style='font-size:12px;'>SlugSpace Id: <span>{SPACE_ID}</span>&nbsp;</span><br><span style='font-size:12px;'><span>{LEVEL_ID}&nbsp;</span>&nbsp;</span></p></div>"
+	};
+
+	computer_labs_popup_template = {
 		title: "{Source_Space_Name}",
 		content: "<div><p><span style='font-size:18px;'><span><strong>{AIS_Formatted_Name}</strong></span><strong>&nbsp;</strong></span><br><span style='font-size:12px;'><span>{BUILDING_NAME}</span>&nbsp;</span></p><p>    <a href='{Classroom_URL}'>View in the Office of the Registrar''s Classroom Directory</a></p><p><span style='font-size:12px;'>SlugSpace Id: <span>{SPACE_ID}</span>&nbsp;</span><br><span style='font-size:12px;'><span>{LEVEL_ID}&nbsp;</span>&nbsp;</span></p></div>"
 	};
@@ -975,16 +982,24 @@ require([
 		visible: false
 	})
 
+	computer_labs_lyr = new FeatureLayer({
+		portalItem:{
+			id:"e96998288e4740d2ad8b41b27bbb188b"
+		},
+		renderer: classrooms_renderer,
+		visible: false
+	})
+
     //Layer Groups  
   	foods = [cafes_lyr, perks_lyr, dining_halls_lyr, food_trucks_lyr]
   	transportations = [ev_charging_lyr, ada_spaces_lyr, shuttles_lyr, metro_bus_lyr, parking_lyr, bikeshare_lyr, bike_repair_lyr]
-  	student_life = [classrooms_lyr, social_spaces_lyr, colleges_lyr, libraries_lyr, support_lyr]
+  	student_life = [computer_labs_lyr, classrooms_lyr, social_spaces_lyr, colleges_lyr, libraries_lyr, support_lyr]
   	facilities = [construction_impacts_lyr, emergency_phones_lyr, genderinclusive_lyr, lactation_lyr, recycling_lyr, pdf_extents_lyr]
   	recreations = [rec_lyr, gardens_lyr, poi_lyr]
 	buildings = [buildings_lyr]
   	allLayers = [foods, transportations, student_life, facilities, recreations, buildings] 
   	
-	everyLayer = [ buildings_lyr, parking_lyr,  ada_spaces_lyr, ev_charging_lyr, bus_route_lyr, zones_lyr, libraries_lyr, support_lyr, shuttles_lyr, metro_bus_lyr, cafes_lyr, perks_lyr, food_trucks_lyr, bike_repair_lyr, dining_halls_lyr, bikeshare_lyr, bike_repair_lyr, genderinclusive_lyr, emergency_phones_lyr, lactation_lyr, recycling_lyr, gardens_lyr, poi_lyr, rec_lyr, colleges_lyr, labels_lyr, support_lyr, construction_impacts_lyr, pdf_extents_lyr, social_spaces_lyr, classrooms_lyr]
+	everyLayer = [ buildings_lyr, parking_lyr,  ada_spaces_lyr, ev_charging_lyr, bus_route_lyr, zones_lyr, libraries_lyr, support_lyr, shuttles_lyr, metro_bus_lyr, cafes_lyr, perks_lyr, food_trucks_lyr, bike_repair_lyr, dining_halls_lyr, bikeshare_lyr, bike_repair_lyr, genderinclusive_lyr, emergency_phones_lyr, lactation_lyr, recycling_lyr, gardens_lyr, poi_lyr, rec_lyr, colleges_lyr, labels_lyr, support_lyr, construction_impacts_lyr, pdf_extents_lyr, social_spaces_lyr, classrooms_lyr, computer_labs_lyr]
 	
 	
 	
@@ -1067,6 +1082,17 @@ require([
 			name: "General Assignment Classrooms",
 			placeholder: "Enter the AIS classroom name ...",
 			popuptemplate: classrooms_popup_template
+			},
+			{featureLayer: {
+				url: "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/UCSC_Computer_Labs_(public)/FeatureServer/0"},
+			searchFields: ["AIS_Formatted_Name"],
+			suggestionTemplate: "{AIS_Formatted_Name}",
+			displayField: "AIS_Formatted_Name",
+			exactMatch: false,
+			outFields: ["*"],
+			name: "Computer Labs",
+			placeholder: "Enter the AIS Computer Lab name ...",
+			popuptemplate: computer_labs_popup_template
 			},
 			{featureLayer: {
 				url: "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Student_Support/FeatureServer/0"},
@@ -1371,6 +1397,17 @@ require([
 					name: "General Assignment Classrooms",
 					placeholder: "Enter the AIS classroom name ...",
 					popuptemplate: classrooms_popup_template
+					},
+					{featureLayer: {
+						url: "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/UCSC_Computer_Labs_(public)/FeatureServer/0"},
+					searchFields: ["AIS_Formatted_Name"],
+					suggestionTemplate: "{AIS_Formatted_Name}",
+					displayField: "AIS_Formatted_Name",
+					exactMatch: false,
+					outFields: ["*"],
+					name: "Computer Labs",
+					placeholder: "Enter the AIS Computer Lab name ...",
+					popuptemplate: computer_labs_popup_template
 					},
 					{featureLayer: {
 						url: "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Student_Support/FeatureServer/0"},
@@ -1709,7 +1746,7 @@ require([
 	//FUNCTIONS TO RUN
 	loader();
 	setZoom();
-	setBasemap();
+	//setBasemap();
 	getBuildingList();
   	setBuildingLabels();
 	watchLayerVisibility();
